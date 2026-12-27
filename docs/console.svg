@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 438">
+ <defs>
+  <linearGradient id="board" x2="0.4" y2="1">
+   <stop stop-color="#556279"/><stop offset=".09" stop-color="#292e3b"/><stop offset=".77" stop-color="#131623"/><stop offset="1" stop-color="#434961"/>
+  </linearGradient>
+  <linearGradient id="mint" x1="0" y1="0" x2="0.3" y2="1">
+   <stop stop-color="#bdfffe"/><stop offset=".07" stop-color="#58e4ff"/><stop offset=".61" stop-color="#26bde9"/><stop offset=".96" stop-color="#039bdf"/><stop offset="1" stop-color="#007da4"/>
+  </linearGradient>
+  <linearGradient id="pear" x1=".2" y1="0" x2=".6" y2="1">
+   <stop stop-color="#eeffb4"/><stop offset=".08" stop-color="#b7fb6a"/><stop offset=".7" stop-color="#8be846"/><stop offset=".93" stop-color="#6dd331"/><stop offset="1" stop-color="#52b527"/>
+  </linearGradient>
+  <linearGradient id="key" x2="0" y2="1">
+   <stop stop-color="#687285"/><stop offset=".12" stop-color="#3d455a"/><stop offset=".85" stop-color="#1e2436"/><stop offset="1" stop-color="#111629"/>
+  </linearGradient>
+  <radialGradient id="cap" cx=".46" cy=".36">
+   <stop stop-color="#454e5d"/><stop offset=".82" stop-color="#30394b"/><stop offset="1" stop-color="#1b2032"/>
+  </radialGradient>
+  <g id="stick">
+   <circle cy="6" r="46" fill="#091024" opacity=".32"/>
+   <circle r="44" fill="#1a2231" stroke="#0c1020" stroke-width="2"/>
+   <circle cy="-3" r="40" fill="url(#key)" stroke="#495367" stroke-width="2"/>
+   <circle cy="-4" r="34" fill="url(#cap)" stroke="#141b26" stroke-width="2.5"/>
+   <path d="M-27-18Q0-55 27-18" stroke="#abbad3" stroke-width="2" opacity=".47" fill="none"/>
+  </g>
+  <g id="button">
+   <circle cy="3" r="17" fill="#0b1122"/><circle cy="-1" r="16.5" fill="url(#key)" stroke="#0b1122" stroke-width="2"/>
+  </g>
+  <g id="arrows">
+   <use xlink:href="#button"/><path d="m0-8 7 11H-7Z" fill="#b8c7d8"/>
+  </g>
+  <g id="grip">
+   <path d="M134 8H106Q6 8 6 120V320Q6 427 106 427H134Q145 427 145 415V18Q145 8 134 8Z"/>
+  </g>
+ </defs>
+ <g stroke="#0a1022" fill="#101522" stroke-width="8">
+   <rect x="130" y="12" width="740" height="419" rx="17"/>
+   <use xlink:href="#grip" y="4"/><use xlink:href="#grip" transform="translate(1000 4) scale(-1 1)"/>
+   <path d="M23 58Q38 6 108 6H129M977 58Q962 6 892 6H871" stroke-width="10"/>
+ </g>
+ <rect x="142" y="9" width="716" height="417" rx="14" fill="url(#board)"/>
+ <rect x="150" y="16" width="700" height="398" rx="10" fill="#060a13" stroke="#525d71"/>
+ <rect x="173" y="30" width="654" height="370" rx="5" stroke="#242e44" stroke-width="4" fill="#101628"/>
+ <g stroke="#0c1730" stroke-width="3">
+  <use xlink:href="#grip" fill="url(#mint)"/>
+  <use xlink:href="#grip" fill="url(#pear)" transform="translate(1000 0) scale(-1 1)"/>
+ </g>
+ <g opacity=".55" fill="none" stroke="#fff" stroke-width="3">
+  <path d="M11 220V123Q11 13 111 13H134M989 220V123Q989 13 889 13H866"/>
+ </g>
+ <rect x="98" y="42" width="28" height="8" rx="2" fill="#101c2c"/>
+ <path d="M875 46h28M889 32v28" stroke-width="9" stroke="#101c2c"/>
+ <use xlink:href="#stick" x="76" y="123"/>
+ <g transform="translate(76 256)">
+  <use xlink:href="#arrows" y="-36"/><use xlink:href="#arrows" y="-36" transform="rotate(90)"/>
+  <use xlink:href="#arrows" y="-36" transform="rotate(180)"/><use xlink:href="#arrows" y="-36" transform="rotate(270)"/>
+ </g>
+ <rect x="91" y="330" width="30" height="30" rx="5" fill="url(#key)" stroke="#151c2c" stroke-width="2"/>
+ <circle cx="106" cy="345" r="9" fill="#151b29"/>
+ <use xlink:href="#stick" x="924" y="259"/>
+ <g transform="translate(924 128)" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="18" font-weight="700">
+  <use xlink:href="#button" y="-36"/><use xlink:href="#button" y="36"/>
+  <use xlink:href="#button" x="-36"/><use xlink:href="#button" x="36"/>
+  <text y="-30">X</text><text y="42">B</text><text x="-36" y="6">Y</text><text x="36" y="6">A</text>
+ </g>
+ <circle cx="895" cy="345" r="18" fill="#24324a" stroke="#e3efed" stroke-width="3"/>
+ <path d="m885 345 10-9 10 9h-3v7h-14v-7Z" fill="#b7c5d8"/>
+</svg>

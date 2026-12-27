@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0a1428" />
+    <title>海湾 Harbor NX · Switch 影音中心与看球</title>
+    <meta
+      name="description"
+      content="为第一代 Switch 制作的独立开源自制应用。浏览海湾影音中心与看球的界面，下载安装包，了解如何从自制软件菜单启动。"
+    />
+    <meta property="og:title" content="海湾 Harbor NX" />
+    <meta
+      property="og:description"
+      content="Switch 自制软件 · 影音中心与看球 · Controller and touch friendly homebrew"
+    />
+    <meta property="og:image" content="https://guehie.github.io/harbor-nx/images/player.png" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#apps" data-en="Skip to downloads">跳到下载</a>
+    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m6 18 12-12M6 6h12v12" /></symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <ellipse cx="12" cy="12" rx="4" ry="9" />
+        <path d="M3 12h18" />
+      </symbol>
+    </svg>
+    <header class="wrap">
+      <a class="brand" href="#top">
+        <img src="mark.svg" width="40" height="40" alt="" />
+        Harbor
+        <em>NX</em>
+      </a>
+      <nav aria-label="导航">
+        <a href="#apps" data-en="Apps">应用下载</a>
+        <a href="#guide" data-en="Setup">安装指南</a>
+        <a href="#faq" data-en="FAQ">常见问题</a>
+      </nav>
+      <div class="links">
+        <button type="button" id="language" aria-label="English">
+          <svg><use href="#globe" /></svg>
+          <span>EN</span>
+        </button>
+        <a class="github" href="https://github.com/guehie/harbor-nx">
+          GitHub
+          <svg><use href="#arrow" /></svg>
+        </a>
+      </div>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="wrap intro">
+          <div class="pitch">
+            <div class="eyebrow">
+              <i></i>
+              Switch 1
+              <b>/</b>
+              Homebrew
+            </div>
+            <h1>
+              <span data-en="On your Switch.">在 Switch 上</span>
+              <br />
+              <strong data-en="Video &amp; sport.">看视频，也看球。</strong>
+            </h1>
+            <p
+              data-en="Play your own media, browse Bilibili and follow match fixtures. Two independent homebrew apps with controller and touch controls."
+            >
+              从本地影片、B 站视频到足球和篮球赛程，海湾把两款独立应用带到掌机上。手柄和触屏都能用。
+            </p>
+            <div class="cta">
+              <a class="primary" href="#apps">
+                <svg><use href="#down" /></svg>
+                <span data-en="Get the preview">下载预览版</span>
+              </a>
+              <a href="#guide" data-en="How to install →">如何安装 →</a>
+            </div>
+          </div>
+          <figure class="gallery" aria-label="应用界面预览">
+            <button class="device" type="button" aria-label="放大示例界面" aria-haspopup="dialog">
+              <img class="shell" src="console.svg" alt="" width="1000" height="438" />
+              <img
+                class="screen"
+                src="images/player.png"
+                alt="本地音乐播放"
+                width="1280"
+                height="720"
+                fetchpriority="high"
+              />
+            </button>
+            <figcaption>
+              <button class="prev" aria-label="上一张">‹</button>
+              <div>
+                <div id="caption" aria-live="polite">影音中心 · 音乐播放</div>
+                <div class="progress"></div>
+              </div>
+              <button class="next" aria-label="下一张">›</button>
+            </figcaption>
+            <small data-en="Sample screens · Select a screen to enlarge">界面示例 · 点屏幕放大</small>
+          </figure>
+        </div>
+      </div>
+      <section class="wrap block" id="apps">
+        <div class="section-title">
+          <h2 data-en="Choose your apps">选择应用</h2>
+          <span class="notice" data-en="Preview builds · Untested on hardware">
+            预览版 · 尚未实机验证
+          </span>
+        </div>
+        <div class="apps">
+          <article class="media">
+            <div class="identity">
+              <img width="80" height="80" src="images/media.jpg" alt="" />
+              <div>
+                <h3 data-en="Media Center">影音中心</h3>
+                <code>HarborMedia · 1.3.0</code>
+              </div>
+            </div>
+            <p
+              data-en="Play local music and video, stream from your LAN, or enter a Bilibili BV ID to browse parts and save favorites. The built-in player supports public single-file MP4 videos."
+            >
+              播放本地音乐和影片，串流局域网视频。输入 B 站 BV
+              号即可选集、收藏，内置播放器可尝试公开的单段 MP4。
+            </p>
+            <div class="actions">
+              <a
+                class="download"
+                href="https://github.com/guehie/harbor-nx/releases/download/preview-1/HarborMedia-1.3.0.zip"
+              >
+                <svg><use href="#down" /></svg>
+                <span data-en="Download ZIP">下载 ZIP</span>
+              </a>
+              <button data-shot="2" data-en="Preview Bilibili ↗">预览 B 站界面 ↗</button>
+            </div>
+          </article>
+          <article class="sport">
+            <div class="identity">
+              <img width="80" height="80" src="images/sports.jpg" alt="" />
+              <div>
+                <h3 data-en="Matchday">看球</h3>
+                <code>HarborSports · 1.0.0</code>
+              </div>
+            </div>
+            <p
+              data-en="Browse football and basketball listings, find live rooms and import your own channels. WebRTC streams rely on the system browser and may not play."
+            >
+              按足球、篮球赛程查找海星直播间，收藏频道或导入自有片源。WebRTC
+              直播依赖系统网页，部分房间可能无法播放。
+            </p>
+            <div class="actions">
+              <a
+                class="download"
+                href="https://github.com/guehie/harbor-nx/releases/download/preview-1/HarborSports-1.0.0.zip"
+              >
+                <svg><use href="#down" /></svg>
+                <span data-en="Download ZIP">下载 ZIP</span>
+              </a>
+              <button data-shot="4" data-en="Preview fixtures ↗">预览比赛赛程 ↗</button>
+            </div>
+          </article>
+        </div>
+        <div class="source">
+          <a
+            href="https://github.com/guehie/harbor-nx/releases/tag/preview-1"
+            data-en="Release notes &amp; SHA-256 ↗"
+          >
+            发布记录与 SHA-256 校验值 ↗
+          </a>
+          <a href="https://github.com/guehie/harbor-nx#build" data-en="Build from source ↗">
+            从源码构建 ↗
+          </a>
+        </div>
+      </section>
+      <section class="wrap block" id="guide">
+        <h2 data-en="Install in three steps">安装到掌机</h2>
+        <ol>
+          <li>
+            <h3 data-en="Extract the ZIP">解压安装包</h3>
+            <p
+              data-en="Choose one app or both. Back up any older NRO first. Keep your existing configuration files."
+            >
+              按需选择一款或两款。更新前备份同名 NRO，保留原有配置和收藏。
+            </p>
+          </li>
+          <li>
+            <h3 data-en="Copy the app folder">复制应用目录</h3>
+            <p
+              data-en="Copy the app folder inside switch to /switch/ on your SD card. For DBI MTP, choose SD Card."
+            >
+              把包内 switch 下的应用目录放入 SD 卡的 /switch/。使用 DBI MTP 时选 SD Card。
+            </p>
+          </li>
+          <li>
+            <h3 data-en="Start in application mode">完整应用模式启动</h3>
+            <p
+              data-en="With default Atmosphère settings, hold R while starting a game. Select Harbor in hbmenu."
+            >
+              大气层默认设置下，按住 R 启动一个已安装的游戏。在自制菜单中选择「海湾」应用。
+            </p>
+          </li>
+        </ol>
+        <div class="pad">
+          <span>
+            <kbd>A</kbd>
+            <span data-en="Confirm">确认</span>
+          </span>
+          <span>
+            <kbd>B</kbd>
+            <span data-en="Back">返回</span>
+          </span>
+          <span>
+            <kbd>L</kbd>
+            <kbd>R</kbd>
+            <span data-en="Tabs">切栏目</span>
+          </span>
+          <span>
+            <kbd>Y</kbd>
+            <span data-en="Full screen during video">视频全屏</span>
+          </span>
+          <span>
+            <kbd>−</kbd>
+            <span data-en="Controls">按键指南</span>
+          </span>
+        </div>
+      </section>
+      <section class="wrap block" id="faq">
+        <h2 data-en="Before you play">使用前了解</h2>
+        <details>
+          <summary data-en="Has this been tested on a console?">在 Switch 上实测过吗？</summary>
+          <p
+            data-en="Both NROs cross-compile and have been checked during packaging. The images are UI previews with sample data. Launch, playback, sound, controls and touch still need verification on hardware. The apps currently use Simplified Chinese."
+          >
+            两款 NRO
+            已交叉编译并完成打包核对。页面图片使用示例数据。实机启动、联网播放、音画同步、手柄和触屏仍待验证。当前应用界面使用简体中文。
+          </p>
+        </details>
+        <details>
+          <summary data-en="Which streams are supported?">能看哪些视频和直播？</summary>
+          <p
+            data-en="Use media you have permission to watch. Try low-bitrate H.264/AAC, seekable HTTPS MP4 or clear MPEG-TS HLS on Matchday. The built-in player does not support DRM, separate audio and video streams, or WebRTC. No accounts or channel subscriptions are included."
+          >
+            请使用有权观看的内容。看球可尝试低码率 H.264/AAC、支持分段请求的 HTTPS MP4 和未加密的 MPEG-TS
+            HLS。内置播放器不支持 DRM、音画分离流或 WebRTC。安装包不含账号、频道订阅或比赛视频。
+          </p>
+        </details>
+        <details>
+          <summary data-en="Where do favorites and channels go?">收藏和片源存在哪里？</summary>
+          <p
+            data-en="Settings are stored in /config/HarborMedia/ and /config/HarborSports/ on the SD card. Channel addresses are saved as plain text. Remove private URLs and account information before sharing logs or screenshots."
+          >
+            配置写入 SD 卡的 /config/HarborMedia/ 和
+            /config/HarborSports/。手动添加的频道地址明文保存在本机。提交问题前请遮住账号、私人链接和设备信息。
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div>
+        <a class="brand" href="#top">
+          <img src="mark.svg" width="32" height="32" alt="" />
+          Harbor
+          <em>NX</em>
+        </a>
+        <p
+          data-en="An independent homebrew project. Not affiliated with Nintendo or the media platforms."
+        >
+          独立开源自制项目，与任天堂及所涉及的内容平台无隶属关系。
+        </p>
+      </div>
+      <a href="https://github.com/guehie/harbor-nx/issues/new/choose" data-en="Report an issue ↗">
+        反馈问题 ↗
+      </a>
+      <a href="https://github.com/guehie/harbor-nx/blob/main/CONTRIBUTING.md" data-en="Contribute ↗">
+        参与开发 ↗
+      </a>
+    </footer>
+    <dialog id="zoom" aria-labelledby="large-caption">
+      <img width="1280" height="720" alt="" />
+      <div>
+        <button class="prev" aria-label="上一张">‹</button>
+        <span id="large-caption"></span>
+        <button class="next" aria-label="下一张">›</button>
+        <button id="close" aria-label="关闭">×</button>
+      </div>
+    </dialog>
+  </body>
+</html>
