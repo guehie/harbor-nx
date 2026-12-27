@@ -4,13 +4,16 @@ body:
   - type: markdown
     attributes:
       value: |
-        此表单公开可见。请删去个人信息、配置文件和真实片源地址。安全问题请先看仓库中的 SECURITY.md。
-        Remove private information, configuration files and stream URLs before posting.
+        此表单公开可见。请删去个人信息、存档、传输码、配置文件和真实片源地址。安全问题请先看仓库中的 SECURITY.md。
+        Remove private information, saved games, transfer codes, configuration files and stream URLs before posting.
   - type: dropdown
     id: app
     attributes:
       label: 应用 · App
       options:
+        - HarborApps · 软件管家
+        - HarborGames · 游戏管家
+        - HarborPerf · 性能助手
         - HarborMedia · 影音中心
         - HarborSports · 看球
         - 其他或共用功能 · Other or shared

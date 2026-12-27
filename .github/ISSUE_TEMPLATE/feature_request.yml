@@ -6,6 +6,9 @@ body:
     attributes:
       label: 应用 · App
       options:
+        - HarborApps · 软件管家
+        - HarborGames · 游戏管家
+        - HarborPerf · 性能助手
         - HarborMedia · 影音中心
         - HarborSports · 看球
         - 其他或共用功能 · Other or shared
