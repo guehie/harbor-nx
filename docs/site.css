@@ -361,6 +361,45 @@ article {
 .sport {
   --color: var(--mint);
 }
+.manager {
+  --color: #4dffcd;
+}
+.games {
+  --color: #d2a5ff;
+}
+.perf {
+  --color: #ffdc6a;
+}
+.tools {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tools article {
+  padding: clamp(20px, 2vw, 30px);
+}
+.tools .identity {
+  gap: 14px;
+}
+.tools .actions {
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+@media (min-width: 781px) and (max-width: 1160px) {
+  .tools .identity {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .tools .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tools h3 {
+    font-size: 21px;
+  }
+  .tools code {
+    font-size: 12px;
+  }
+}
 .identity {
   gap: 20px;
 }

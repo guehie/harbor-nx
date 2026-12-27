@@ -1,4 +1,7 @@
 const slides = [
+  ["screen0", "软件管家 · USB 传输", "Apps · USB transfer"],
+  ["screen1", "游戏管家 · 存档快照", "Games · Save snapshots"],
+  ["screen2", "性能助手 · 温度趋势", "Performance · Trends"],
   ["player", "影音中心 · 音乐播放", "Media · Music"],
   ["screen3", "影音中心 · 媒体库", "Media · Library"],
   ["bili", "影音中心 · B 站", "Media · Bilibili"],
@@ -34,8 +37,8 @@ function language(useEnglish) {
   english = useEnglish;
   document.documentElement.lang = english ? "en" : "zh-CN";
   document.title = english
-    ? "Harbor NX · Media & Matchday for Switch"
-    : "海湾 Harbor NX · Switch 影音中心与看球";
+    ? "Harbor NX · Five homebrew apps for Switch"
+    : "海湾 Harbor NX · 五款 Switch 自制应用";
   copy.forEach((el) => {
     el.textContent = english ? el.dataset.en : el.dataset.zh;
   });

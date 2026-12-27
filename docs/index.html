@@ -4,17 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0a1428" />
-    <title>海湾 Harbor NX · Switch 影音中心与看球</title>
+    <title>海湾 Harbor NX · 五款 Switch 自制应用</title>
     <meta
       name="description"
-      content="为第一代 Switch 制作的独立开源自制应用。浏览海湾影音中心与看球的界面，下载安装包，了解如何从自制软件菜单启动。"
+      content="第一代 Switch 的五款开源自制应用。预览和下载软件管家、游戏管家、性能助手、影音中心和看球，了解如何从自制软件菜单启动。"
     />
     <meta property="og:title" content="海湾 Harbor NX" />
     <meta
       property="og:description"
-      content="Switch 自制软件 · 影音中心与看球 · Controller and touch friendly homebrew"
+      content="软件管家、游戏管家、性能助手、影音中心和看球 · Five independent Switch homebrew apps"
     />
-    <meta property="og:image" content="https://guehie.github.io/harbor-nx/images/player.png" />
+    <meta property="og:image" content="https://guehie.github.io/harbor-nx/images/screen0.png" />
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="site.css" />
     <script defer src="site.js"></script>
@@ -63,21 +63,24 @@
               Homebrew
             </div>
             <h1>
-              <span data-en="On your Switch.">在 Switch 上</span>
+              <span data-en="One Switch.">一台 Switch，</span>
               <br />
-              <strong data-en="Video &amp; sport.">看视频，也看球。</strong>
+              <strong data-en="Five apps.">五款独立应用。</strong>
             </h1>
             <p
-              data-en="Play your own media, browse Bilibili and follow match fixtures. Two independent homebrew apps with controller and touch controls."
+              data-en="Update apps, back up saves and track temperatures. Play videos, browse Bilibili or check match fixtures. Use a controller or the touchscreen."
             >
-              从本地影片、B 站视频到足球和篮球赛程，海湾把两款独立应用带到掌机上。手柄和触屏都能用。
+              更新软件、备份存档、查看温度曲线，也能听音乐、刷 B 站、查球赛。每款都能单独安装，支持手柄和触屏。
             </p>
             <div class="cta">
-              <a class="primary" href="#apps">
+              <a
+                class="primary"
+                href="https://github.com/guehie/harbor-nx/releases/download/preview-2/HarborNX-All-preview-2.zip"
+              >
                 <svg><use href="#down" /></svg>
-                <span data-en="Get the preview">下载预览版</span>
+                <span data-en="Get all five">下载五款合集</span>
               </a>
-              <a href="#guide" data-en="How to install →">如何安装 →</a>
+              <a href="#apps" data-en="Choose apps →">按需下载 →</a>
             </div>
           </div>
           <figure class="gallery" aria-label="应用界面预览">
@@ -85,8 +88,8 @@
               <img class="shell" src="console.svg" alt="" width="1000" height="438" />
               <img
                 class="screen"
-                src="images/player.png"
-                alt="本地音乐播放"
+                src="images/screen0.png"
+                alt="软件管家 · USB 传输"
                 width="1280"
                 height="720"
                 fetchpriority="high"
@@ -95,7 +98,7 @@
             <figcaption>
               <button class="prev" aria-label="上一张">‹</button>
               <div>
-                <div id="caption" aria-live="polite">影音中心 · 音乐播放</div>
+                <div id="caption" aria-live="polite">软件管家 · USB 传输</div>
                 <div class="progress"></div>
               </div>
               <button class="next" aria-label="下一张">›</button>
@@ -110,6 +113,80 @@
           <span class="notice" data-en="Preview builds · Untested on hardware">
             预览版 · 尚未实机验证
           </span>
+        </div>
+        <div class="apps tools">
+          <article class="manager">
+            <div class="identity">
+              <img width="80" height="80" src="images/apps.jpg" alt="" />
+              <div>
+                <h3 data-en="App Manager">软件管家</h3>
+                <code>HarborApps · 1.2.0</code>
+              </div>
+            </div>
+            <p
+              data-en="Check installed versions, back up supported NROs before updating, and transfer files over USB or a trusted local network."
+            >
+              查看本机软件版本，检查支持的 NRO 更新，替换前自动备份。通过 USB 或可信局域网收发文件。
+            </p>
+            <div class="actions">
+              <a
+                class="download"
+                href="https://github.com/guehie/harbor-nx/releases/download/preview-2/HarborApps-1.2.0.zip"
+              >
+                <svg><use href="#down" /></svg>
+                <span data-en="Download ZIP">下载 ZIP</span>
+              </a>
+              <button data-shot="0" data-en="View USB ↗">预览传输 ↗</button>
+            </div>
+          </article>
+          <article class="games">
+            <div class="identity">
+              <img width="80" height="80" src="images/games.jpg" alt="" />
+              <div>
+                <h3 data-en="Game Manager">游戏管家</h3>
+                <code>HarborGames · 1.2.0</code>
+              </div>
+            </div>
+            <p
+              data-en="Review playtime, check mod conflicts and verify save snapshots. Saves are read-only. This preview cannot restore snapshots."
+            >
+              按玩家查看游玩时长，排查模组冲突。只读访问原存档，可新建和校验快照，暂不支持恢复。
+            </p>
+            <div class="actions">
+              <a
+                class="download"
+                href="https://github.com/guehie/harbor-nx/releases/download/preview-2/HarborGames-1.2.0.zip"
+              >
+                <svg><use href="#down" /></svg>
+                <span data-en="Download ZIP">下载 ZIP</span>
+              </a>
+              <button data-shot="1" data-en="View saves ↗">预览存档 ↗</button>
+            </div>
+          </article>
+          <article class="perf">
+            <div class="identity">
+              <img width="80" height="80" src="images/perf.jpg" alt="" />
+              <div>
+                <h3 data-en="Performance">性能助手</h3>
+                <code>HarborPerf · 1.2.0</code>
+              </div>
+            </div>
+            <p
+              data-en="Track temperatures and battery levels, mark samples and export CSV logs. Some metrics require sys-clk API 4. Clock speeds stay unchanged."
+            >
+              跟踪温度和电量趋势，标记采样点，导出 CSV。部分读数需要 sys-clk API 4，助手不会修改频率。
+            </p>
+            <div class="actions">
+              <a
+                class="download"
+                href="https://github.com/guehie/harbor-nx/releases/download/preview-2/HarborPerf-1.2.0.zip"
+              >
+                <svg><use href="#down" /></svg>
+                <span data-en="Download ZIP">下载 ZIP</span>
+              </a>
+              <button data-shot="2" data-en="View trends ↗">预览趋势 ↗</button>
+            </div>
+          </article>
         </div>
         <div class="apps">
           <article class="media">
@@ -129,12 +206,12 @@
             <div class="actions">
               <a
                 class="download"
-                href="https://github.com/guehie/harbor-nx/releases/download/preview-1/HarborMedia-1.3.0.zip"
+                href="https://github.com/guehie/harbor-nx/releases/download/preview-2/HarborMedia-1.3.0.zip"
               >
                 <svg><use href="#down" /></svg>
                 <span data-en="Download ZIP">下载 ZIP</span>
               </a>
-              <button data-shot="2" data-en="Preview Bilibili ↗">预览 B 站界面 ↗</button>
+              <button data-shot="5" data-en="Preview Bilibili ↗">预览 B 站界面 ↗</button>
             </div>
           </article>
           <article class="sport">
@@ -154,23 +231,35 @@
             <div class="actions">
               <a
                 class="download"
-                href="https://github.com/guehie/harbor-nx/releases/download/preview-1/HarborSports-1.0.0.zip"
+                href="https://github.com/guehie/harbor-nx/releases/download/preview-2/HarborSports-1.0.0.zip"
               >
                 <svg><use href="#down" /></svg>
                 <span data-en="Download ZIP">下载 ZIP</span>
               </a>
-              <button data-shot="4" data-en="Preview fixtures ↗">预览比赛赛程 ↗</button>
+              <button data-shot="7" data-en="Preview fixtures ↗">预览比赛赛程 ↗</button>
             </div>
           </article>
         </div>
         <div class="source">
           <a
-            href="https://github.com/guehie/harbor-nx/releases/tag/preview-1"
+            href="https://github.com/guehie/harbor-nx/releases/download/preview-2/HarborPerfOverlay-1.2.0.zip"
+            data-en="Optional overlay · Requires a loader"
+          >
+            可选游戏内浮层 · 需已有加载器
+          </a>
+          <a
+            href="https://github.com/guehie/harbor-nx/releases/tag/preview-2"
             data-en="Release notes &amp; SHA-256 ↗"
           >
             发布记录与 SHA-256 校验值 ↗
           </a>
-          <a href="https://github.com/guehie/harbor-nx#build" data-en="Build from source ↗">
+          <a
+            href="https://github.com/guehie/harbor-nx/releases/download/preview-2/HarborNX-source.zip"
+            data-en="Download source ZIP"
+          >
+            下载源码 ZIP
+          </a>
+          <a href="https://github.com/guehie/harbor-nx/blob/main/BUILD.md" data-en="Build from source ↗">
             从源码构建 ↗
           </a>
         </div>
@@ -181,17 +270,17 @@
           <li>
             <h3 data-en="Extract the ZIP">解压安装包</h3>
             <p
-              data-en="Choose one app or both. Back up any older NRO first. Keep your existing configuration files."
+              data-en="Choose individual apps or get the bundle. Back up any older NRO first. Keep your configuration files and saves."
             >
-              按需选择一款或两款。更新前备份同名 NRO，保留原有配置和收藏。
+              任选单独安装包或五款合集。更新前先备份旧 NRO，保留配置、存档和收藏。
             </p>
           </li>
           <li>
             <h3 data-en="Copy the app folder">复制应用目录</h3>
             <p
-              data-en="Copy the app folder inside switch to /switch/ on your SD card. For DBI MTP, choose SD Card."
+              data-en="Copy the selected Harbor folders inside switch into the existing /switch/ folder. In DBI MTP, use SD Card → switch."
             >
-              把包内 switch 下的应用目录放入 SD 卡的 /switch/。使用 DBI MTP 时选 SD Card。
+              把包内 switch 下需要的 Harbor 子目录复制进 SD 卡现有的 /switch/。DBI MTP 请选择 SD Card → switch。
             </p>
           </li>
           <li>
@@ -228,14 +317,21 @@
         </div>
       </section>
       <section class="wrap block" id="faq">
-        <h2 data-en="Before you play">使用前了解</h2>
+        <h2 data-en="Before you start">使用前了解</h2>
         <details>
           <summary data-en="Has this been tested on a console?">在 Switch 上实测过吗？</summary>
           <p
-            data-en="Both NROs cross-compile and have been checked during packaging. The images are UI previews with sample data. Launch, playback, sound, controls and touch still need verification on hardware. The apps currently use Simplified Chinese."
+            data-en="All five NROs have been cross-compiled and checked during packaging. The previews use sample data. Launch, transfers, backups, sensors, playback and controls still need verification on hardware. The apps use Simplified Chinese."
           >
-            两款 NRO
-            已交叉编译并完成打包核对。页面图片使用示例数据。实机启动、联网播放、音画同步、手柄和触屏仍待验证。当前应用界面使用简体中文。
+            五款 NRO 已交叉编译并完成打包核对。页面图片使用示例数据。实机启动、传输、备份、传感器读数、播放、手柄和触屏仍待验证。当前应用界面使用简体中文。
+          </p>
+        </details>
+        <details>
+          <summary data-en="What should I keep private?">传输和备份时要注意什么？</summary>
+          <p
+            data-en="App Manager shares /Transfer. Its local HTTP transfer uses a temporary code and sends files without encryption. Use a trusted network only. Game Manager writes unencrypted snapshots to /HarborGames/backups/. Keep them private."
+          >
+            软件管家共享 /Transfer 目录。局域网传输使用明文 HTTP，临时码和文件都未加密，请仅在可信网络使用。游戏管家将未加密的快照保存在 /HarborGames/backups/，请妥善保管。
           </p>
         </details>
         <details>
