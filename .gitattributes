@@ -3,4 +3,5 @@
 *.jpg binary
 *.png binary
 *.xz binary
+*.gz binary
 third_party/** linguist-vendored

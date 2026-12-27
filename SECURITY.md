@@ -10,6 +10,9 @@ Please keep sensitive details out of public issues and pull requests. If availab
 
 ## 公开反馈前
 
+- 软件管家的局域网传输使用明文 HTTP。请勿公开临时码、传输地址、程序备份或 `/Transfer` 中的个人文件。
+- 游戏管家在 `/HarborGames/backups/` 保存明文快照。请勿上传存档、玩家信息或完整备份清单。
+- 性能助手的 `/config/HarborPerf/logs/` 会保存手动导出的 CSV。排查问题时仅摘录相关指标。
 - 影音中心的 `/config/HarborMedia/` 可能包含播放历史、本地路径、局域网地址和 B 站收藏。
 - 看球的 `/config/HarborSports/library.tsv` 以明文保存手动频道地址和收藏。导入的 `channels.m3u`、`schedule.tsv` 也可能包含私人链接。
 - 分享截图或日志前，遮住账号、设备标识、内网地址、完整播放链接及临时访问参数。示例地址可用 `https://example.org/video.mp4`。

@@ -12,19 +12,23 @@ Issues and pull requests are welcome in Chinese or English. Describe what change
 
 ## 构建与改动
 
-按 [README](README.md) 准备开发环境。构建媒体依赖后，可在仓库根目录只编译正在修改的应用。
+按 [README](README.md) 准备开发环境。可在仓库根目录选择下方对应命令，只编译正在修改的应用。
 
 ```sh
+make SD/switch/HarborApps/HarborApps.nro
+make SD/switch/HarborGames/HarborGames.nro
+make SD/switch/HarborPerf/HarborPerf.nro
 make SD/switch/HarborMedia/HarborMedia.nro
 make SD/switch/HarborSports/HarborSports.nro
 ```
 
+- 软件管家、游戏管家和性能助手的入口分别在 `src/apps.cpp`、`src/games.cpp`、`src/perf.cpp`。
 - 影音中心入口在 `src/media.cpp`，B 站栏目在 `src/bili.cpp`。
 - 看球入口在 `src/sports.cpp`，直播间与赛程在 `src/haixing.cpp`。
-- 两款应用共用 `src/ui.cpp`、`src/player_ui.hpp` 和播放模块。调整按钮时，请让手柄提示和触摸操作保持一致。
+- 五款应用共用 `src/ui.cpp`。影音中心和看球还共用 `src/player_ui.hpp` 和播放模块。调整按钮时，请让手柄提示和触摸操作保持一致。
 
 ## 提交改动
 
-一次 PR 尽量解决一个问题。简述改动原因、受影响的应用，以及对已有收藏、频道或播放记录的影响。修改第三方代码时保留上游来源和许可说明。
+一次 PR 尽量解决一个问题。简述改动原因、受影响的应用，以及对已有配置、备份、收藏或播放记录的影响。修改第三方代码时保留上游来源和许可说明。
 
 写明实际做过的检查。可分别说明编译结果、界面预览和主机运行情况。没有实机时，注明尚未实测即可。截图请遮住个人信息，提交前检查是否意外带入本机配置、媒体文件或构建产物。

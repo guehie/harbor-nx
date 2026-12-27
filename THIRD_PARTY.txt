@@ -48,3 +48,15 @@ along with the source of the player and its build scripts for modification
 and relinking. See tools/build-media.sh, Makefile and third_party/FFmpeg-LGPL-2.1.txt.
 https://ffmpeg.org/releases/ffmpeg-7.1.6.tar.xz
 Original archive SHA-256 d1406dea139dba8b99409d78222272fe25fe30cc5dad7e11c70874f45e4ed17f
+
+HarborApps links the modified libhaze library under the GNU General Public
+License version 2. The library is derived from Atmosphère's haze by liamwhite
+and the Atmosphère project. The source for the complete linked program,
+including the modified library and build files, is included with this release.
+Keep the corresponding sources and notices when redistributing.
+https://github.com/ITotalJustice/libhaze
+Original archive SHA-256 ca996d276fcac366d2ead6138e00c1c4dcdf7f53de41cba16c7b453fd08c3e8d
+Harbor changes on 2026-12-27 include graceful startup errors, USB session
+cleanup, explicit zero initialization, object property and duplicate handling
+and an upload completion hook to flush and finalize temporary files.
+See third_party/libhaze-GPL-2.0.txt and third_party/libhaze.tar.gz.

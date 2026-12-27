@@ -10,7 +10,7 @@ CXXFLAGS := $(ARCH) -O2 -ffunction-sections -fdata-sections -Wall -Wextra -std=g
 LDFLAGS := $(ARCH) -specs=$(DEVKITPRO)/libnx/switch.specs -L$(DEVKITPRO)/libnx/lib
 B := .build
 OUT := SD/switch
-APPS := HarborMedia HarborSports
+APPS := HarborApps HarborGames HarborPerf HarborMedia HarborSports
 .PHONY: all
 all: $(foreach name,$(APPS),$(OUT)/$(name)/$(name).nro)
 $(B)/%.o: src/%.cpp
@@ -19,6 +19,17 @@ $(B)/%.o: src/%.cpp
 $(B)/ui%.o: src/ui.cpp
 	@mkdir -p $(B)
 	$(CXX) $(CXXFLAGS) -DMODULE=$* -c $< -o $@
+HAZE := $(B)/deps/libhaze
+USB := async_usb_server device_properties event_reactor haze ptp_object_database ptp_object_heap \
+       ptp_responder ptp_responder_mtp_operations ptp_responder_ptp_operations threaded_file_transfer usb_session
+$(HAZE)/.ready: third_party/libhaze.tar.gz
+	@mkdir -p $(B)/deps
+	tar -xzf $< -C $(B)/deps
+	@touch $@
+$(B)/usb_%.o: $(HAZE)/.ready
+	$(CXX) $(CXXFLAGS) -std=gnu++20 -isystem $(HAZE)/include -Wno-unused-parameter -c $(HAZE)/source/$*.cpp -o $@
+$(B)/transfer.o: $(HAZE)/.ready
+$(B)/transfer.o: CXXFLAGS += -std=gnu++20 -isystem $(HAZE)/include
 AV := $(CURDIR)/.build/deps/av
 $(B)/video.o: CXXFLAGS += -isystem $(AV)/include
 $(B)/video.o: $(AV)/lib/libavformat.a
@@ -38,7 +49,10 @@ $(OUT)/$(1)/$(1).nro: $(B)/$(1).elf assets/$(1).jpg Makefile
 	$(DEVKITPRO)/tools/bin/nacptool --create "海湾 · $(4)" "Harbor" "$(5)" $(B)/$(1).nacp
 	$(DEVKITPRO)/tools/bin/elf2nro $$< $$@ --icon=assets/$(1).jpg --nacp=$(B)/$(1).nacp
 endef
+$(eval $(call program,HarborApps,0,apps files update backups transfer lan $(addprefix usb_,$(USB)),软件管家,1.2.0))
+$(eval $(call program,HarborGames,1,games,游戏管家,1.2.0))
+$(eval $(call program,HarborPerf,2,perf,性能助手,1.2.0))
 PLAYBACK := music video stream https hls online
-$(eval $(call program,HarborMedia,0,media bili $(PLAYBACK),影音中心,1.3.0))
-$(eval $(call program,HarborSports,1,sports haixing $(PLAYBACK),看球,1.0.0))
+$(eval $(call program,HarborMedia,3,media bili $(PLAYBACK),影音中心,1.3.0))
+$(eval $(call program,HarborSports,4,sports haixing $(PLAYBACK),看球,1.0.0))
 -include $(wildcard $(B)/*.d)
