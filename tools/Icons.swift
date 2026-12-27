@@ -2,10 +2,10 @@ import AppKit
 
 // Original Harbor menu artwork. Draw large, then downsample for hbmenu and
 // the short in-app header. Coordinates use a top-left origin.
-let apps=["HarborMedia","HarborSports"]
-let light=[0x6de9ff,0xbdff5a]
-let base=[0x2873ed,0x038361]
-let dark=[0x0e2950,0x0e3141]
+let apps=["HarborApps","HarborGames","HarborPerf","HarborMedia","HarborSports"]
+let light=[0x4dffcd,0xd2a5ff,0xffdc6a,0x6de9ff,0xbdff5a]
+let base=[0x068c96,0x8252e6,0xf97626,0x2873ed,0x038361]
+let dark=[0x102f41,0x282047,0x3d2631,0x0e2950,0x0e3141]
 let ink=0x111834, navy=0x232e55, snow=0xf7faff
 let rgb=CGColorSpace(name:CGColorSpace.sRGB)!
 func col(_ n:Int,_ a:CGFloat=1)->CGColor {
@@ -59,6 +59,88 @@ func cap(_ x:CGFloat,_ y:CGFloat,_ r:CGFloat,_ color:Int){
     ramp(circle(x,y,r),[color,color,0x293260],0.18)
     stroke(circle(x,y,r-0.7),snow,1.3,0.5)
     fill(circle(x-0.25*r,y-0.3*r,r*0.26),snow,0.68)
+}
+func controller(){
+    group(0,-2,-12){
+        for sign:CGFloat in [-1,1] {
+            group(sign*48,-30,sign*7){raised(rect(-22,-11,44,19,9),[0x495485,ink],ink,4)}
+        }
+        let shell=CGMutablePath()
+        shell.move(to:pt(0,-25));shell.addCurve(to:pt(70,-17),control1:pt(31,-25),control2:pt(56,-49))
+        shell.addCurve(to:pt(74,46),control1:pt(80,4),control2:pt(91,43))
+        shell.addCurve(to:pt(34,20),control1:pt(59,52),control2:pt(50,20))
+        shell.addLine(to:pt(-34,20))
+        shell.addCurve(to:pt(-74,46),control1:pt(-50,20),control2:pt(-59,52))
+        shell.addCurve(to:pt(-70,-17),control1:pt(-91,43),control2:pt(-80,4))
+        shell.addCurve(to:pt(0,-25),control1:pt(-56,-49),control2:pt(-31,-25));shell.closeSubpath()
+        raised(shell,[0xffffff,0xe8eaff,0xaba2f2],0x7066c7,8)
+        for x:CGFloat in [-25,25]{
+            fill(circle(x,12,15),0x8c87d0)
+            fill(circle(x,10,14),ink)
+            ramp(circle(x,6,11),[0x616c91,0x242a48])
+            stroke(circle(x,6,8),0xa4b0d6,1.1,0.5)
+        }
+        group(-49,-5){
+            fill(circle(0,0,20),0xaaa7e3)
+            for i:CGFloat in [0,90] { group(0,0,i){fill(rect(-6,-17,12,34,3),ink)} }
+            fill(circle(0,0,4.8),0x354473)
+        }
+        fill(rect(-13,-14,26,9,4.5),ink)
+        fill(rect(-8,-11.5,16,3,1.5),0x40eaff)
+        cap(48,-19,6.8,0x57eaff);cap(62,-5,6.8,0xff597d)
+        cap(48,9,6.8,0x65ed9c);cap(34,-5,6.8,0xffd057)
+    }
+}
+func software(){
+    group(-9,-2,-11){
+        raised(rect(-56,-41,108,80,13),[0xffea88,0xf39c25],0xc36228,7)
+        for (i,x) in [-40,-8,24].enumerated() {
+            group(CGFloat(x),-18,CGFloat(-6+i*8)){
+                raised(rect(-16,-32,39,59,7),[[0x82a3ff,0xff778e,0x6cf8ec][i],0xe6eeff],0x404e98,4)
+                fill(rect(-9,-25,25,17,3),ink,0.76)
+                for j in 0..<3{fill(rect(CGFloat(-8+8*j),-2,5,8,1),0xfde364)}
+            }
+        }
+        let p=CGMutablePath()
+        p.move(to:pt(-59,-19));p.addLine(to:pt(-15,-19));p.addLine(to:pt(-4,-8))
+        p.addLine(to:pt(65,-8));p.addQuadCurve(to:pt(72,2),control:pt(75,-8))
+        p.addLine(to:pt(60,43));p.addQuadCurve(to:pt(49,49),control:pt(58,49))
+        p.addLine(to:pt(-50,49));p.addQuadCurve(to:pt(-61,39),control:pt(-61,49))
+        p.addLine(to:pt(-68,-8));p.addQuadCurve(to:pt(-59,-19),control:pt(-70,-19));p.closeSubpath()
+        raised(p,[0xcbfff6,0x5bfbd0,0x15b9bd],0x068990,6)
+        for i in 0..<4 {fill(rect(CGFloat(i%2)*16-21,CGFloat(i/2)*16+2,13,13,i==1 ? 6.5:3),0x103a50)}
+        group(60,25,12){
+            raised(circle(0,0,25),[0xffffff,0xc6e6ff],0x7787cf,5)
+            stroke([pt(0,-13),pt(0,9)],ink,6)
+            stroke([pt(-10,2),pt(0,12),pt(10,2)],ink,6)
+        }
+    }
+}
+func gauge(){
+    group(0,3,-10){
+        for i in 0..<3{
+            let y=CGFloat(i*15-9)
+            stroke([pt(CGFloat(i*10-91),y),pt(-40,y)],ink,11);stroke([pt(CGFloat(i*10-91),y),pt(-40,y)],snow,5)
+        }
+        raised(circle(4,0,59),[0xfffff1,0xffd775,0xea7825],0xa43c31,6)
+        fill(circle(4,0,51),ink);ramp(circle(4,0,46),[0x424377,0x14162a])
+        for i in 0...16 {
+            group(4,0,CGFloat(i*15-120)){
+                let tint=i<8 ? 0x45efde:i<13 ? 0xffd459:0xff6161
+                fill(rect(-3.6,-43,7.2,i%4==0 ? 14:10,1.2),tint)
+            }
+        }
+        for i in 0..<4{fill(rect(CGFloat(-12+i*9),24,6,4,1),0xffdb6a)}
+        group(4,0,53){
+            let p=poly([pt(-7,9),pt(0,-49),pt(7,9)])
+            stroke(p,ink,4);fill(p,0xff6357);fill(poly([pt(0,6),pt(0,-49),pt(7,9)]),0xffc493)
+        }
+        cap(4,0,10,0xf9f9ff)
+        group(56,20,12){
+            let bolt=poly([pt(5,-31),pt(-22,5),pt(-5,5),pt(-10,31),pt(22,-9),pt(6,-9),pt(16,-31)])
+            raised(bolt,[0xffffa8,0xffc810],0xe96928,4)
+        }
+    }
 }
 func cinema(){
     group(0,-1,-10){
@@ -153,7 +235,7 @@ func draw(_ i:Int,_ menu:Bool)throws {
         stroke(circle(0,0,85),snow,0.9,0.4)
         fill(circle(0,0,68),snow,0.16)
         group(0,0,0,menu ? 0.86:0.91){
-            if i==0{cinema()}else{football()}
+            switch i{case 0:software();case 1:controller();case 2:gauge();case 3:cinema();default:football()}
         }
         sparkle(-92,-31,12,snow);sparkle(-108,-17,5.5,light[i])
         sparkle(93,24,12,snow);sparkle(-92,40,6,snow);sparkle(84,-36,6,light[i])

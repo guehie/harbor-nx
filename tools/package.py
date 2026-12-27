@@ -6,6 +6,9 @@ from struct import unpack_from
 from zipfile import ZIP_DEFLATED, ZipFile
 
 APPS = {
+    "HarborApps": ("软件管家", "1.2.0"),
+    "HarborGames": ("游戏管家", "1.2.0"),
+    "HarborPerf": ("性能助手", "1.2.0"),
     "HarborMedia": ("影音中心", "1.3.0"),
     "HarborSports": ("看球", "1.0.0"),
 }
@@ -63,6 +66,7 @@ def main():
     for pattern in (
         "src/*.cpp", "src/*.hpp", "include/*.hpp", "assets/*.rgba", "assets/*.jpg",
         "third_party/*.h", "third_party/FFmpeg-LGPL-2.1.txt", "third_party/ffmpeg-7.1.6.tar.xz",
+        "third_party/libhaze-GPL-2.0.txt", "third_party/libhaze.tar.gz",
         "tools/preview.cpp", "tools/Icons.swift", "tools/package.py", "tools/build-media.sh",
         "docs/*.html", "docs/*.svg", "docs/*.js", "docs/*.css", "docs/.nojekyll",
         "docs/images/*.png", "docs/images/*.jpg", ".github/ISSUE_TEMPLATE/*.yml",
@@ -71,20 +75,26 @@ def main():
         sources.extend(sorted(Path().glob(pattern)))
     source = archive("HarborNX-source.zip", {p.as_posix(): p for p in sources})
     packages = [source]
+    common = {
+        "LICENSE": Path("LICENSE"),
+        "THIRD_PARTY.txt": Path("THIRD_PARTY.txt"),
+        "GUIDE.md": Path("GUIDE.md"),
+    }
+    for image in ("bili", "screen4", "fixtures"):
+        path = Path("docs/images", f"{image}.png")
+        common[path.as_posix()] = path
+    bundle = {}
     for app, (title, version) in APPS.items():
         nro = verify_nro(app, title, version)
-        files = {
-            nro.relative_to("SD").as_posix(): nro,
-            "LICENSE": Path("LICENSE"),
-            "THIRD_PARTY.txt": Path("THIRD_PARTY.txt"),
-            "third_party/FFmpeg-LGPL-2.1.txt": Path("third_party/FFmpeg-LGPL-2.1.txt"),
-            "GUIDE.md": Path("GUIDE.md"),
-            "source/HarborNX-source.zip": source,
-        }
-        for image in ("bili", "screen4", "fixtures"):
-            path = Path("docs/images", f"{image}.png")
+        files = {nro.relative_to("SD").as_posix(): nro, **common}
+        if app in ("HarborApps", "HarborMedia", "HarborSports"):
+            files["source/HarborNX-source.zip"] = source
+            license_name = "libhaze-GPL-2.0.txt" if app == "HarborApps" else "FFmpeg-LGPL-2.1.txt"
+            path = Path("third_party", license_name)
             files[path.as_posix()] = path
+        bundle.update(files)
         packages.append(archive(f"{app}-{version}.zip", files))
+    packages.append(archive("HarborNX-All-preview-2.zip", bundle))
     hashes = "".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in packages)
     (OUT / "SHA256SUMS.txt").write_text(hashes, encoding="ascii")
     print(hashes, end="")

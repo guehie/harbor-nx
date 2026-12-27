@@ -32,12 +32,62 @@ int main() {
     if (!stbtt_InitFont(&fonts[0], raw.data(), stbtt_GetFontOffsetForIndex(raw.data(), 0)))
         return 2;
     fontCount = 1;
-    const char* artwork[] = {"Media", "Sports"};
+    const char* artwork[] = {"Apps", "Games", "Perf", "Media", "Sports"};
     std::ifstream art(string("assets/Harbor") + artwork[MODULE] + ".rgba", std::ios::binary);
     if (!art.read((char*)harborBanner, sizeof harborBanner))
         return 3;
+    tabs = {{"本机软件", {}}, {"检查更新", {}}, {"文件", {}}, {"连接传输", {}}, {"程序备份", {}}};
     Fn no = [] {};
     if (MODULE == 0) {
+        tabs[3].items = {{"USB 文件传输",
+                          "MTP   ·   /Transfer",
+                          "已停止",
+                          "USB 文件传输",
+                          "电脑端选择 Harbor Transfer。只共享 "
+                          "/Transfer，可从电脑取出文件或传入新文件，拒绝删除和覆盖。\n\n本次已接收 0 "
+                          "个文件。\n传输完毕请先断开电脑端连接，再停止 USB。",
+                          {"开启 USB", no},
+                          {"传输目录", no}},
+                         {"局域网传输", "浏览器上传与下载", "已关闭"},
+                         {"传输目录", "/Transfer", "收件箱"}};
+        select(3);
+    } else if (MODULE == 1) {
+        tabs = {{"游戏库", {}}, {"存档", {}}, {"模组", {}}, {"玩家", {}}, {"统计", {}}};
+        tabs[1].items = {{"海岛漫游", "2 份本机存档  ·  2 份快照", "全部"},
+                         {"小海",
+                          "海岛漫游  ·  32.0 MiB",
+                          "本机存档",
+                          "备份存档",
+                          "海岛漫游\n小海   槽位 0\n系统分配  32.0 MiB\n存档 ID  "
+                          "0000000000000001\n可先查看真实文件。每次备份创建独立快照，完成后自动回读核对。",
+                          {"新建备份", no},
+                          {"文件列表", no},
+                          {"切换玩家", no}},
+                         {"阿宁", "海岛漫游  ·  32.0 MiB", "本机存档"},
+                         {"2026-12-04 18:35", "快照 · 小海", "校验通过"},
+                         {"2026-11-26 12:01", "快照 · 小海", "待校验"}};
+        select(1, 1);
+    } else if (MODULE == 2) {
+        tabs = {{"实时监控", {}}, {"趋势统计", {}}, {"历史回看", {}}, {"记录导出", {}}, {"数据来源", {}}};
+        tabs[1].items = {
+            {"芯片温度",
+             "最近 60 条   ·   39.8 °C",
+             "统计",
+             "芯片温度（°C）",
+             "最近 24 条   ·   有效 24 条\n当前   39.8 °C      平均   38.8 °C\n最低   37.2 °C      最高   "
+             "40.1 °C\n图示最近 24 条连续读数",
+             {"暂停", no},
+             {"换范围", no},
+             {"导出全部", no},
+             {37.2f, 37.5f, 37.5f, 37.6f, 37.8f, 38.1f, 38.5f, 38.6f, 38.4f, 38.3f, 38.6f, 38.8f,
+              39.1f, 39.4f, 39.3f, 39.2f, 39.4f, 39.6f, 39.8f, 40.0f, 40.1f, 39.9f, 39.7f, 39.8f}},
+            {"主板温度", "最近 60 条   ·   34.2 °C", "统计"},
+            {"机表温度", "最近 60 条   ·   32.4 °C", "统计"},
+            {"电池温度", "最近 60 条   ·   31.8 °C", "统计"},
+            {"电量", "最近 60 条   ·   84%", "统计"},
+            {"电池电压", "最近 60 条   ·   3.975 V", "统计"}};
+        select(1);
+    } else if (MODULE == 3) {
         tabs = {{"媒体库", {}},   {"播放列表", {}}, {"我的收藏", {}},
                 {"最近播放", {}}, {"局域网", {}},   {"B 站", {}}};
         tabs[0].items = {
@@ -103,13 +153,17 @@ int main() {
         label(612, 37, 108, "示例数据", 17, white, true);
         renderPpm(".build/" + path);
     };
-    demo("screen" + std::to_string(MODULE + 3));
-#if MODULE == 0
+    demo("screen" + std::to_string(MODULE));
+    if (MODULE == 0) {
+        help();
+        demo("keys");
+    }
+#if MODULE == 3
     select(5);
     demo("bili");
     playback("1 / 4   01 远行.flac", 73., 192., false, no, no, no, no, [](double) {});
     demo("player");
-#elif MODULE == 1
+#elif MODULE == 4
     select(1, 1);
     demo("fixtures");
 #endif
