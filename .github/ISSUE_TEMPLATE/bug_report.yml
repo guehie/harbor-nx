@@ -1,0 +1,35 @@
+name: 问题反馈 · Bug report
+description: 描述遇到的问题和重现步骤。Describe the problem and how to reproduce it.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此表单公开可见。请删去个人信息、配置文件和真实片源地址。安全问题请先看仓库中的 SECURITY.md。
+        Remove private information, configuration files and stream URLs before posting.
+  - type: dropdown
+    id: app
+    attributes:
+      label: 应用 · App
+      options:
+        - HarborMedia · 影音中心
+        - HarborSports · 看球
+        - 其他或共用功能 · Other or shared
+  - type: input
+    id: environment
+    attributes:
+      label: 版本和环境 · Version and environment
+      description: 应用版本、系统与大气层版本、完整应用或小程序模式。编译问题可填写开发环境。
+  - type: textarea
+    id: steps
+    attributes:
+      label: 重现步骤 · Steps to reproduce
+      description: 从哪个栏目开始？按了什么键或触摸了哪里？若涉及播放，请注明内置播放器或系统网页。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期与实际表现 · Expected and actual behavior
+      description: 说明操作后发生了什么。可附脱敏后的错误提示。
+    validations:
+      required: true

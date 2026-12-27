@@ -1,0 +1,23 @@
+name: 功能建议 · Feature request
+description: 分享使用场景和想要的改进。Tell us what you would like to improve.
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: 应用 · App
+      options:
+        - HarborMedia · 影音中心
+        - HarborSports · 看球
+        - 其他或共用功能 · Other or shared
+  - type: textarea
+    id: need
+    attributes:
+      label: 使用场景 · Use case
+      description: 你在做什么？现在哪一步让你感到不便？请省略私人信息和真实片源地址。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望怎样改进 · Proposed change
+      description: 可以描述理想的操作过程，包括手柄或触摸屏上的体验。
