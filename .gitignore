@@ -1,0 +1,17 @@
+.DS_Store
+._*
+.build/
+SD/
+dist/
+*.o
+*.d
+*.elf
+*.nacp
+*.nro
+*.ovl
+*.apk
+*.log
+*.zip
+.env
+.env.*
+__pycache__/

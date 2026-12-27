@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.rgba binary
+*.jpg binary
+*.png binary
+*.xz binary
+third_party/** linguist-vendored
