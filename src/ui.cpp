@@ -26,10 +26,10 @@ int tab = 0, row = 0;
 static int top = 0, scroll = 0, maxScroll = 0, dialogLimit = 0;
 static vector<int> memory;
 static constexpr int visible = 6;
-static const char* names[] = {"影音中心", "看球"};
-static const char* english[] = {"MEDIA", "MATCHDAY"};
+static const char* names[] = {"软件管家", "游戏管家", "性能助手", "影音中心", "看球"};
+static const char* english[] = {"SOFTWARE", "GAMES", "PERFORMANCE", "MEDIA", "MATCHDAY"};
 using Color = uint32_t;
-static constexpr Color accents[] = {0x6bd9ff, 0x9af760};
+static constexpr Color accents[] = {0x50f4cb, 0xc39aff, 0xffcb57, 0x6bd9ff, 0x9af760};
 constexpr Color bg = 0x0b1022, pane = 0x19213b, border = 0x384569, white = 0xf6f9ff, dim = 0xb0bfdb,
                 ink = 0x0e1731;
 static Color accent = accents[MODULE];
@@ -85,14 +85,29 @@ static void line(int x, int y, int z, int t, int r, Color c) {
 }
 static void mark(int x, int y) {
     box(x, y, 52, 52, accent, 14);
+    if (MODULE == 0)
+        for (int i = 0; i < 4; i++)
+            box(x + 11 + 17 * (i % 2), y + 11 + 17 * (i / 2), 13, 13, ink, i == 3 ? 6 : 3);
     if (MODULE == 1) {
+        box(x + 7, y + 14, 38, 25, ink, 9);
+        box(x + 12, y + 25, 11, 3, accent);
+        box(x + 16, y + 21, 3, 11, accent);
+        box(x + 29, y + 27, 5, 5, accent, 2);
+        box(x + 35, y + 21, 5, 5, accent, 2);
+    }
+    if (MODULE == 2) {
+        int a[] = {7, 18, 24, 30, 36, 45}, b[] = {28, 28, 13, 38, 24, 24};
+        for (int i = 1; i < 6; i++)
+            line(x + a[i - 1], y + b[i - 1], x + a[i], y + b[i], 2, ink);
+    }
+    if (MODULE == 4) {
         box(x + 9, y + 14, 36, 26, ink, 4);
         box(x + 12, y + 17, 30, 20, accent, 2);
         box(x + 26, y + 17, 2, 20, ink);
         box(x + 20, y + 20, 14, 14, ink, 7);
         box(x + 22, y + 22, 10, 10, accent, 5);
     }
-    if (MODULE == 0)
+    if (MODULE == 3)
         for (int i = 0; i < 23; i++)
             box(x + 18 + i, y + 13 + i * 12 / 22, 1, 27 - i * 24 / 22, ink);
 }
@@ -263,7 +278,13 @@ static void dismiss(bool yes) {
     if (fn)
         fn();
 }
+#if MODULE >= 3
 #include "player_ui.hpp"
+#else
+static bool playing() {
+    return false;
+}
+#endif
 static void help() {
     alert({}, {});
     dlg.guide = true;
@@ -476,6 +497,31 @@ static Rect actionRect(const Item& it, int which) {
     int width = n == 1 ? 257 : n == 2 ? 256 : 186;
     return {panelX + 600 - width - col * (width + 11), controlY, width, 62};
 }
+#if MODULE == 2
+static void graph(const vector<float>& g) {
+    auto bounds = std::minmax_element(g.begin(), g.end());
+    float lo = *bounds.first, hi = *bounds.second;
+    constexpr int x = 731, y = 438, w = 471, h = 78;
+    box(648, 423, 571, 108, bg, 13);
+    for (int i = 0; i <= 2; i++)
+        box(x, y + i * h / 2, w, 1, border);
+    label(652, y - 8, 73, fmt("%.1f", hi), 17, dim, true);
+    label(652, y + h - 10, 73, fmt("%.1f", lo), 17, dim, true);
+    auto gx = [&](int i) { return g.size() == 1 ? x + w : x + w * i / (int(g.size()) - 1); };
+    auto gy = [&](int i) { return y + (hi == lo ? h / 2 : h - int(h * (g[i] - lo) / (hi - lo))); };
+    for (int i = 1; i < int(g.size()); i++) {
+        int x0 = gx(i - 1), x1 = gx(i), y0 = gy(i - 1), y1 = gy(i);
+        for (int xx = x0; xx < x1; ++xx) {
+            int yy = y0 + (xx - x0) * (y1 - y0) / (x1 - x0);
+            box(xx, yy, 1, y + h - yy, mix(bg, accent, 38));
+        }
+    }
+    for (int i = 1; i < int(g.size()); i++)
+        line(gx(i - 1), gy(i - 1), gx(i), gy(i), 1, accent);
+    disc(x + w, gy(int(g.size() - 1)), 6, accent);
+    disc(x + w, gy(int(g.size() - 1)), 3, white);
+}
+#endif
 static void detailPanel() {
     maxScroll = 0;
     box(panelX, panelY, 620, 469, 0x060915, 20);
@@ -493,6 +539,10 @@ static void detailPanel() {
     banner(title, category);
     int step = it.graph.empty() ? 31 : 27;
     maxScroll = paragraph(649, 312, 575, it.graph.empty() ? 7 : 4, step, 22, scroll, it.detail);
+#if MODULE == 2
+    if (!it.graph.empty())
+        graph(it.graph);
+#endif
     box(panelX + 21, 537, 578, 1, border);
     for (int j = 0; j < 3; j++) {
         const auto& a = actionFor(it, j);
@@ -642,9 +692,12 @@ static void showDialog() {
 }
 static void draw() {
     beginFrame();
+#if MODULE >= 3
     if (playing())
         drawPlayer();
-    else {
+    else
+#endif
+    {
         background();
         titleBar();
         drawList();
@@ -676,10 +729,12 @@ static void touch(int x, int y) {
             dismiss(false);
         return;
     }
+#if MODULE >= 3
     if (playing()) {
         touchPlayer(x, y);
         return;
     }
+#endif
     if (guideKey.contains(x, y))
         help();
     else if (exitKey.contains(x, y))
@@ -785,12 +840,15 @@ static void inputs(PadState& pad) {
     } else if (ts.count == 0 && touching) {
         touching = false;
         if (!cancel) {
+#if MODULE >= 3
             if (playing() && !dlg.active) {
                 if (!player.fullscreen && y >= 573 && y <= 632)
                     touchPlayer(lastx, y);
                 else if (!dragged)
                     touchPlayer(x, y);
-            } else if (!dlg.active && lastStep == 0 && abs(lastx - x) > 90 && abs(lasty - y) < 65)
+            } else
+#endif
+                if (!dlg.active && lastStep == 0 && abs(lastx - x) > 90 && abs(lasty - y) < 65)
                 nextTab(lastx < x ? 1 : -1);
             else if (!dragged)
                 touch(x, y);
@@ -811,6 +869,7 @@ static void inputs(PadState& pad) {
             dlg.positive = bool(k & right);
         return;
     }
+#if MODULE >= 3
     if (playing()) {
         if (k & HidNpadButton_B)
             playKey(6);
@@ -832,6 +891,7 @@ static void inputs(PadState& pad) {
             confirm("退出" + string(names[MODULE]) + "？", "将停止当前播放。", "退出", [] { quit = true; });
         return;
     }
+#endif
     if (k & HidNpadButton_B)
         back();
     else if (k & HidNpadButton_Plus)
